@@ -1,6 +1,10 @@
 package models
 
+//go:generate easyjson -all websocket.go
+
 // WSMessage represents a generic WebSocket message
+//
+//easyjson:json
 type WSMessage struct {
 	Type    string `json:"type"`
 	Channel string `json:"channel,omitempty"`
@@ -8,6 +12,8 @@ type WSMessage struct {
 }
 
 // SubscribeMessage is sent to subscribe to a token's order book
+//
+//easyjson:json
 type SubscribeMessage struct {
 	Type    string `json:"type"`
 	Channel string `json:"channel"`
@@ -24,6 +30,8 @@ func NewSubscribeMessage(tokenID string) SubscribeMessage {
 }
 
 // BookUpdate represents an order book update from the WebSocket
+//
+//easyjson:json
 type BookUpdate struct {
 	Type      string      `json:"type"`
 	ID        string      `json:"id"` // Token ID

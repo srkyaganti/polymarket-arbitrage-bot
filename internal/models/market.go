@@ -1,7 +1,11 @@
 package models
 
+//go:generate easyjson -all market.go
+
 // GammaMarket represents a market from the Gamma API response
-type GammaMarket struct {
+//
+//easyjson:json
+type GammaMarket struct{
 	ID               string  `json:"id"`
 	Question         string  `json:"question"`
 	ConditionID      string  `json:"condition_id"`
@@ -15,6 +19,8 @@ type GammaMarket struct {
 }
 
 // Token represents an outcome token within a market
+//
+//easyjson:json
 type Token struct {
 	TokenID string `json:"token_id"`
 	Outcome string `json:"outcome"`

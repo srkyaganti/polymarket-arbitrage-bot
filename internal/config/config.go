@@ -10,10 +10,11 @@ import (
 )
 
 type AppConfig struct {
-	Gamma     GammaConfig     `yaml:"gamma"`
-	WebSocket WebSocketConfig `yaml:"websocket"`
-	Arbitrage ArbitrageConfig `yaml:"arbitrage"`
-	Logging   LoggingConfig   `yaml:"logging"`
+	Gamma      GammaConfig      `yaml:"gamma"`
+	WebSocket  WebSocketConfig  `yaml:"websocket"`
+	Arbitrage  ArbitrageConfig  `yaml:"arbitrage"`
+	Blockchain BlockchainConfig `yaml:"blockchain"`
+	Logging    LoggingConfig    `yaml:"logging"`
 }
 
 type GammaConfig struct {
@@ -31,6 +32,13 @@ type WebSocketConfig struct {
 
 type ArbitrageConfig struct {
 	Threshold float64 `yaml:"threshold"` // Default 0.98 (2% profit buffer)
+}
+
+type BlockchainConfig struct {
+	ChainID        int64    `yaml:"chain_id"`         // 137 for Polygon mainnet
+	RPCEndpoints   []string `yaml:"rpc_endpoints"`    // List of RPC endpoints
+	GasMultiplier  float64  `yaml:"gas_multiplier"`   // Gas price multiplier (e.g., 1.5 for 50% premium)
+	BloXrouteKey   string   `yaml:"bloxroute_key"`    // Optional bloXroute auth key
 }
 
 type LoggingConfig struct {
@@ -86,6 +94,21 @@ func NewAppConfig(i do.Injector) (*AppConfig, error) {
 	}
 	if appConfig.Logging.Format == "" {
 		appConfig.Logging.Format = "console"
+	}
+	if appConfig.Blockchain.ChainID == 0 {
+		appConfig.Blockchain.ChainID = 137 // Polygon mainnet
+	}
+	if appConfig.Blockchain.GasMultiplier == 0 {
+		appConfig.Blockchain.GasMultiplier = 1.5 // 50% premium for priority
+	}
+	if len(appConfig.Blockchain.RPCEndpoints) == 0 {
+		// Set default endpoints with env var placeholders
+		appConfig.Blockchain.RPCEndpoints = []string{
+			"${ALCHEMY_RPC_URL}",
+			"${QUICKNODE_RPC_URL}",
+			"https://polygon.rpc.blxrbdn.com",
+			"https://polygon-bor-rpc.publicnode.com",
+		}
 	}
 
 	return &appConfig, nil

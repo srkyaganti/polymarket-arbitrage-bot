@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  arbitrage-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: polymarket-arbitrage-bot
+
+    # CRITICAL: Use host networking to eliminate container network overhead
+    # This provides the lowest latency for high-frequency trading
+    network_mode: "host"
+
+    environment:
+      - CONFIG_PATH=/app/config.yaml
+
+    # Load secrets from .env file
+    env_file:
+      - .env
+
+    volumes:
+      # Mount config as read-only
+      - ./envs/config.yaml:/app/config.yaml:ro
+
+    restart: unless-stopped
+
+    # Run with elevated priority (requires SYS_NICE capability)
+    cap_add:
+      - SYS_NICE
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# Alternative: Bridge networking (if host networking not available)
+# Uncomment below and comment out the service above
+#
+# services:
+#   arbitrage-bot:
+#     build:
+#       context: .
+#       dockerfile: Dockerfile
+#     container_name: polymarket-arbitrage-bot
+#     ports:
+#       - "8080:8080"  # Metrics port
+#     environment:
+#       - CONFIG_PATH=/app/config.yaml
+#     env_file:
+#       - .env
+#     volumes:
+#       - ./envs/config.yaml:/app/config.yaml:ro
+#     restart: unless-stopped
+#     logging:
+#       driver: "json-file"
+#       options:
+#         max-size: "10m"
+#         max-file: "3"

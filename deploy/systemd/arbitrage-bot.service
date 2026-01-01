@@ -1,0 +1,44 @@
+[Unit]
+Description=Polymarket Arbitrage Bot
+After=network.target
+Documentation=https://github.com/srkyaganti/polymarket-arbitrage-bot
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/arbitrage-bot
+
+# Run with elevated priority for lower latency
+Nice=-20
+
+# Environment variables
+Environment="CONFIG_PATH=/opt/arbitrage-bot/config.yaml"
+# Load additional environment variables from file
+EnvironmentFile=-/opt/arbitrage-bot/.env
+
+# The binary
+ExecStart=/opt/arbitrage-bot/arbitrage-bot
+
+# Restart on failure
+Restart=always
+RestartSec=5
+
+# Resource limits
+LimitNOFILE=65535
+LimitMEMLOCK=infinity
+
+# Security hardening (optional - adjust as needed)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/arbitrage-bot
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=arbitrage-bot
+
+[Install]
+WantedBy=multi-user.target

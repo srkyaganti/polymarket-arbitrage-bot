@@ -12,15 +12,16 @@ func Boot(ctx context.Context, i do.Injector) {
 }
 
 func registerProviders(i do.Injector) {
+	// Configuration (must be first)
 	do.Provide(i, config.NewAppConfig)
 
-	// redis
+	// Infrastructure
+	registerLogging(i)
+	registerMetrics(i)
+	registerHTTP(i)
+	registerWebSocket(i)
+	registerBlockchain(i)
 
-	// middleware
-
-	// controller
-
-	// service
-
-	// router
+	// Business logic
+	registerServices(i)
 }

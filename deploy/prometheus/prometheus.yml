@@ -1,0 +1,41 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'polymarket-arbitrage'
+    environment: 'production'
+
+# Alerting configuration (optional)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: ['alertmanager:9093']
+
+# Rule files (optional)
+# rule_files:
+#   - 'alerts.yml'
+
+scrape_configs:
+  # Arbitrage bot metrics
+  - job_name: 'arbitrage-bot'
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+        labels:
+          instance: 'arbitrage-bot-main'
+          service: 'arbitrage'
+
+    # Scrape more frequently for real-time monitoring
+    scrape_interval: 5s
+    scrape_timeout: 4s
+
+  # Node exporter for system metrics
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          instance: 'arbitrage-host'
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

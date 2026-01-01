@@ -12,6 +12,16 @@ websocket:
 arbitrage:
   threshold: 0.98  # Alert if sum of asks < 0.98 (2% profit buffer)
 
+blockchain:
+  chain_id: 137  # Polygon mainnet
+  rpc_endpoints:
+    - "${ALCHEMY_RPC_URL}"
+    - "${QUICKNODE_RPC_URL}"
+    - "https://polygon.rpc.blxrbdn.com"
+    - "https://polygon-bor-rpc.publicnode.com"
+  gas_multiplier: 1.5  # 50% premium for priority transactions
+  bloxroute_key: "${BLOXROUTE_KEY}"  # Optional
+
 logging:
   level: "info"    # debug, info, warn, error
   format: "console" # json, console

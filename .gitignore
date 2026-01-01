@@ -1,3 +1,4 @@
+# Binaries
 *.exe
 *.exe~
 *.dll
@@ -5,7 +6,48 @@
 *.dylib
 *.test
 *.out
+bin/
+arbitrage-bot
+
+# Go workspace
 go.work
+go.work.sum
+vendor/
+
+# IDE
 .idea
-vendor
-polymarket-arbitrage-bot
+.vscode
+*.swp
+*.swo
+*~
+
+# Environment and secrets
+.env
+.env.local
+.env.production
+*.key
+*.pem
+
+# Profiling outputs
+*.prof
+*.pprof
+*.out
+trace.out
+cpu.prof
+heap.prof
+goroutine.prof
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated code (can be regenerated)
+*_easyjson.go
+
+# Monitoring data
+prometheus-data/
+grafana-data/
