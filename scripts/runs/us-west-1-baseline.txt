@@ -1,0 +1,68 @@
+ubuntu@ip-172-31-17-126:~$ ./latency-test-aws -samples=100 -once -verbose
+2026-01-01T16:11:46.982Z	INFO	latency-test/main.go:39	Polymarket Latency Test Tool	{"mode": "standalone", "test_interval": "1h0m0s", "samples_per_endpoint": 100}
+2026-01-01T16:11:46.982Z	INFO	latency-test/main.go:58	Running single latency test batch...
+2026-01-01T16:11:46.982Z	INFO	metrics/latency_collector.go:186	Starting latency test	{"endpoint": "ws", "samples": 100}
+2026-01-01T16:11:46.982Z	INFO	metrics/latency_collector.go:186	Starting latency test	{"endpoint": "gamma", "samples": 100}
+2026-01-01T16:11:46.982Z	INFO	metrics/latency_collector.go:186	Starting latency test	{"endpoint": "clob", "samples": 100}
+2026-01-01T16:11:47.590Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 10, "total": 100}
+2026-01-01T16:11:48.196Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 20, "total": 100}
+2026-01-01T16:11:48.789Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 30, "total": 100}
+2026-01-01T16:11:49.378Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 40, "total": 100}
+2026-01-01T16:11:49.482Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 10, "total": 100}
+2026-01-01T16:11:49.968Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 50, "total": 100}
+2026-01-01T16:11:50.513Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 10, "total": 100}
+2026-01-01T16:11:50.556Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 60, "total": 100}
+2026-01-01T16:11:51.143Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 70, "total": 100}
+2026-01-01T16:11:51.736Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 80, "total": 100}
+2026-01-01T16:11:51.997Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 20, "total": 100}
+2026-01-01T16:11:52.332Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 90, "total": 100}
+2026-01-01T16:11:52.924Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "ws", "completed": 100, "total": 100}
+2026-01-01T16:11:52.924Z	INFO	metrics/latency_collector.go:237	Latency test completed	{"endpoint": "ws", "samples": 100, "errors": 0, "p50_seconds": 0.008439465, "p95_seconds": 0.010087716, "p99_seconds": 0.017826144, "avg_seconds": 0.00897480434}
+2026-01-01T16:11:54.296Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 30, "total": 100}
+2026-01-01T16:11:54.458Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 20, "total": 100}
+2026-01-01T16:11:56.554Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 40, "total": 100}
+2026-01-01T16:11:57.966Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 30, "total": 100}
+2026-01-01T16:11:58.834Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 50, "total": 100}
+2026-01-01T16:12:01.392Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 60, "total": 100}
+2026-01-01T16:12:01.976Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 40, "total": 100}
+2026-01-01T16:12:04.182Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 70, "total": 100}
+2026-01-01T16:12:06.344Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 50, "total": 100}
+2026-01-01T16:12:08.272Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 80, "total": 100}
+2026-01-01T16:12:09.557Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 60, "total": 100}
+2026-01-01T16:12:10.946Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 90, "total": 100}
+2026-01-01T16:12:13.560Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "gamma", "completed": 100, "total": 100}
+2026-01-01T16:12:13.560Z	INFO	metrics/latency_collector.go:237	Latency test completed	{"endpoint": "gamma", "samples": 100, "errors": 0, "p50_seconds": 0.174357839, "p95_seconds": 0.481374601, "p99_seconds": 0.529903594, "avg_seconds": 0.21535554358000003}
+2026-01-01T16:12:13.895Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 70, "total": 100}
+2026-01-01T16:12:18.098Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 80, "total": 100}
+2026-01-01T16:12:21.492Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 90, "total": 100}
+2026-01-01T16:12:24.542Z	DEBUG	metrics/latency_collector.go:218	Test progress	{"endpoint": "clob", "completed": 100, "total": 100}
+2026-01-01T16:12:24.542Z	INFO	metrics/latency_collector.go:237	Latency test completed	{"endpoint": "clob", "samples": 100, "errors": 0, "p50_seconds": 0.25922984, "p95_seconds": 0.759757973, "p99_seconds": 0.831500864, "avg_seconds": 0.32523423940999996}
+
+gamma API:
+  Samples:  100
+  Min:      161.87ms
+  p50:      174.36ms
+  p95:      481.37ms
+  p99:      529.90ms
+  Max:      536.39ms
+  Avg:      215.36ms
+
+clob API:
+  Samples:  100
+  Min:      214.01ms
+  p50:      259.23ms
+  p95:      759.76ms
+  p99:      831.50ms
+  Max:      865.56ms
+  Avg:      325.23ms
+
+ws API:
+  Samples:  100
+  Min:      7.25ms
+  p50:      8.44ms
+  p95:      10.09ms
+  p99:      17.83ms
+  Max:      28.08ms
+  Avg:      8.97ms
+
+2026-01-01T16:12:24.543Z	INFO	latency-test/main.go:76	Latency test completed
