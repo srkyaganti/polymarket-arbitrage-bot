@@ -90,9 +90,6 @@ PRIVATE_KEY=0x... # Your Ethereum private key
 # Recommended (premium RPC endpoints)
 ALCHEMY_RPC_URL=https://polygon-mainnet.g.alchemy.com/v2/YOUR_KEY
 QUICKNODE_RPC_URL=https://your-endpoint.quiknode.pro/YOUR_KEY
-
-# Optional
-BLOXROUTE_KEY=your_bloxroute_key
 ```
 
 2. **Review `envs/config.yaml`** (defaults are production-ready):
@@ -460,10 +457,9 @@ Note: Limited validator adoption as of 2025. Use multi-RPC as primary strategy.
 |-----------|--------|------|
 | **EC2 Instance** | c6i.xlarge (us-east-2) | ~$120/mo |
 | **RPC Calls** | Alchemy/QuickNode | ~$10-50/mo |
-| **bloXroute BDN** | Premium (optional) | ~$300/mo |
 | **Monitoring** | Local Prometheus/Grafana | Free |
 
-**Total**: $130-470/month depending on RPC usage and bloXroute.
+**Total**: $130-170/month depending on RPC usage.
 
 ## License
 

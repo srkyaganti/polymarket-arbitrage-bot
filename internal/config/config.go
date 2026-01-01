@@ -35,10 +35,9 @@ type ArbitrageConfig struct {
 }
 
 type BlockchainConfig struct {
-	ChainID        int64    `yaml:"chain_id"`         // 137 for Polygon mainnet
-	RPCEndpoints   []string `yaml:"rpc_endpoints"`    // List of RPC endpoints
-	GasMultiplier  float64  `yaml:"gas_multiplier"`   // Gas price multiplier (e.g., 1.5 for 50% premium)
-	BloXrouteKey   string   `yaml:"bloxroute_key"`    // Optional bloXroute auth key
+	ChainID       int64    `yaml:"chain_id"`       // 137 for Polygon mainnet
+	RPCEndpoints  []string `yaml:"rpc_endpoints"`  // List of RPC endpoints
+	GasMultiplier float64  `yaml:"gas_multiplier"` // Gas price multiplier (e.g., 1.5 for 50% premium)
 }
 
 type LoggingConfig struct {
@@ -106,7 +105,6 @@ func NewAppConfig(i do.Injector) (*AppConfig, error) {
 		appConfig.Blockchain.RPCEndpoints = []string{
 			"${ALCHEMY_RPC_URL}",
 			"${QUICKNODE_RPC_URL}",
-			"https://polygon.rpc.blxrbdn.com",
 			"https://polygon-bor-rpc.publicnode.com",
 		}
 	}
