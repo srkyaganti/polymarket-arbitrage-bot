@@ -1,0 +1,17 @@
+gamma:
+  base_url: "https://gamma-api.polymarket.com/markets"
+  limit: 100
+  tag_id: 2  # Sports
+
+websocket:
+  url: "wss://ws-subscriptions-clob.polymarket.com/ws/market"
+  ping_interval: 20s
+  reconnect_min: 1s
+  reconnect_max: 30s
+
+arbitrage:
+  threshold: 0.98  # Alert if sum of asks < 0.98 (2% profit buffer)
+
+logging:
+  level: "info"    # debug, info, warn, error
+  format: "console" # json, console
