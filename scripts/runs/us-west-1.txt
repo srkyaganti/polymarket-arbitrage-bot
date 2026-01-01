@@ -1,0 +1,116 @@
+us-west-1
+[ec2-user@ip-172-31-21-97 ~]$ cd polymarket-arbitrage-bot/
+[ec2-user@ip-172-31-21-97 polymarket-arbitrage-bot]$ chmod +x ./scripts/test_latency.sh
+[ec2-user@ip-172-31-21-97 polymarket-arbitrage-bot]$ ./scripts/test_latency.sh
+Polymarket API Latency Test
+===========================
+
+Region:
+
+Testing Gamma API...
+--------------------
+Request 1: 0.165448s
+Request 2: 0.176437s
+Request 3: 0.162692s
+Request 4: 0.180919s
+Request 5: 0.171808s
+Request 6: 0.345617s
+Request 7: 0.223145s
+Request 8: 0.185259s
+Request 9: 0.302827s
+Request 10: 0.180716s
+
+Testing CLOB API...
+-------------------
+Request 1: 0.264879s
+Request 2: 0.272109s
+Request 3: 0.817228s
+Request 4: 0.246504s
+Request 5: 0.821601s
+Request 6: 0.248781s
+Request 7: 0.241162s
+Request 8: 0.255838s
+Request 9: 0.728689s
+Request 10: 0.740670s
+
+Testing WebSocket Host Latency...
+--------------------------------
+Request 1: 6.066000ms (connection to WS host)
+Request 2: 6.790000ms (connection to WS host)
+Request 3: 2.135000ms (connection to WS host)
+Request 4: 2.525000ms (connection to WS host)
+Request 5: 2.360000ms (connection to WS host)
+Request 6: 2.324000ms (connection to WS host)
+Request 7: 2.318000ms (connection to WS host)
+Request 8: 2.628000ms (connection to WS host)
+Request 9: 2.300000ms (connection to WS host)
+Request 10: 5.445000ms (connection to WS host)
+
+Recommendation:
+  REST API Latency:
+    - If latency < 50ms: Excellent for arbitrage
+    - If latency 50-100ms: Good for arbitrage
+    - If latency > 100ms: Consider testing from us-east-2 (Ohio)
+
+  WebSocket vs REST Latency:
+    - If WS latency ≈ REST latency: Same region/CDN
+    - If WS latency >> REST latency: Potentially different infrastructure
+    - Both should be < 100ms for optimal arbitrage trading
+[ec2-user@ip-172-31-21-97 polymarket-arbitrage-bot]$
+
+[ec2-user@ip-172-31-21-97 polymarket-arbitrage-bot]$ ./scripts/test_latency.sh
+Polymarket API Latency Test
+===========================
+
+Region:
+
+Testing Gamma API...
+--------------------
+Request 1: 0.174648s
+Request 2: 0.203056s
+Request 3: 0.335154s
+Request 4: 0.176644s
+Request 5: 0.173702s
+Request 6: 0.167986s
+Request 7: 0.203755s
+Request 8: 0.169871s
+Request 9: 0.353439s
+Request 10: 0.173159s
+
+Testing CLOB API...
+-------------------
+Request 1: 0.333084s
+Request 2: 0.299216s
+Request 3: 0.733087s
+Request 4: 0.250470s
+Request 5: 0.285504s
+Request 6: 0.255990s
+Request 7: 0.762134s
+Request 8: 0.245070s
+Request 9: 0.811841s
+Request 10: 0.832370s
+
+Testing WebSocket Host Latency...
+--------------------------------
+Request 1: 2.613000ms (connection to WS host)
+Request 2: 2.151000ms (connection to WS host)
+Request 3: 2.763000ms (connection to WS host)
+Request 4: 2.068000ms (connection to WS host)
+Request 5: 2.065000ms (connection to WS host)
+Request 6: 2.199000ms (connection to WS host)
+Request 7: 2.595000ms (connection to WS host)
+Request 8: 2.182000ms (connection to WS host)
+Request 9: 4.356000ms (connection to WS host)
+Request 10: 2.206000ms (connection to WS host)
+
+Recommendation:
+  REST API Latency:
+    - If latency < 50ms: Excellent for arbitrage
+    - If latency 50-100ms: Good for arbitrage
+    - If latency > 100ms: Consider testing from us-east-2 (Ohio)
+
+  WebSocket vs REST Latency:
+    - If WS latency ≈ REST latency: Same region/CDN
+    - If WS latency >> REST latency: Potentially different infrastructure
+    - Both should be < 100ms for optimal arbitrage trading
+[ec2-user@ip-172-31-21-97 polymarket-arbitrage-bot]$
