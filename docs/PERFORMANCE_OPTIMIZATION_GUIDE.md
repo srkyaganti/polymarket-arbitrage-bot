@@ -1817,101 +1817,26 @@ For **cached content**, Cloudflare serves from edge (1.3ms). For **API calls** (
 
 Create small test instances in different regions and measure actual API latency:
 
-```go
-// tools/latency_test.go
-package main
-
-import (
-    "crypto/tls"
-    "fmt"
-    "io"
-    "net/http"
-    "sort"
-    "time"
-)
-
-func main() {
-    // Use an endpoint that MUST hit the origin (add cache-busting param)
-    baseEndpoint := "https://clob.polymarket.com/markets"
-
-    client := &http.Client{
-        Transport: &http.Transport{
-            TLSClientConfig:     &tls.Config{},
-            MaxIdleConns:        10,
-            MaxIdleConnsPerHost: 10,
-        },
-        Timeout: 10 * time.Second,
-    }
-
-    // Warm up connection (TLS handshake)
-    warmupURL := baseEndpoint + "?_t=warmup"
-    resp, _ := client.Get(warmupURL)
-    if resp != nil {
-        io.Copy(io.Discard, resp.Body)
-        resp.Body.Close()
-    }
-
-    // Allow connection to stabilize
-    time.Sleep(500 * time.Millisecond)
-
-    var latencies []time.Duration
-
-    fmt.Println("Testing origin latency (10 requests)...")
-    fmt.Println("(Cache-busting enabled to ensure origin hit)")
-    fmt.Println()
-
-    for i := 0; i < 10; i++ {
-        // Cache-busting query parameter
-        url := fmt.Sprintf("%s?_t=%d", baseEndpoint, time.Now().UnixNano())
-
-        start := time.Now()
-        resp, err := client.Get(url)
-        elapsed := time.Since(start)
-
-        if err != nil {
-            fmt.Printf("  Request %2d: ERROR - %v\n", i+1, err)
-            continue
-        }
-        io.Copy(io.Discard, resp.Body)
-        resp.Body.Close()
-
-        latencies = append(latencies, elapsed)
-        fmt.Printf("  Request %2d: %v\n", i+1, elapsed)
-
-        time.Sleep(200 * time.Millisecond)
-    }
-
-    if len(latencies) > 0 {
-        sort.Slice(latencies, func(i, j int) bool {
-            return latencies[i] < latencies[j]
-        })
-
-        fmt.Println()
-        fmt.Println("─── Results ───")
-        fmt.Printf("Min:    %v\n", latencies[0])
-        fmt.Printf("Median: %v\n", latencies[len(latencies)/2])
-        fmt.Printf("Max:    %v\n", latencies[len(latencies)-1])
-    }
-}
-```
-
-#### Quick Test Script
-
 ```bash
-#!/bin/bash
-# test_latency.sh - Run from each AWS region
-
-echo "Testing Polymarket API latency..."
-echo "Region: $(curl -s http://169.254.169.254/latest/meta-data/placement/region)"
-echo
-
-for i in {1..5}; do
-    time_total=$(curl -w "%{time_total}" -o /dev/null -s \
-        "https://clob.polymarket.com/markets?_t=$(date +%s%N)")
-    echo "Request $i: ${time_total}s"
-    sleep 0.5
-done
+# Run the latency test script from each AWS region
+bash scripts/test_latency.sh
 ```
+
+This script tests three critical endpoints:
+1. **Gamma API** (`https://gamma-api.polymarket.com/markets`) - Market metadata
+2. **CLOB API** (`https://clob.polymarket.com/markets`) - Order placement & books
+3. **WebSocket** (`wss://ws-subscriptions-clob.polymarket.com/ws/market`) - Real-time updates
+
+**Interpreting the Results:**
+
+| Comparison | Interpretation |
+|-----------|-----------------|
+| CLOB ≈ WebSocket latency | Both in same region/CDN (most likely) |
+| WebSocket << CLOB latency | WebSocket on optimized/separate infrastructure |
+| Both < 100ms | Acceptable for arbitrage trading |
+| CLOB > 200ms | Region too far, consider different location |
+
+Run it from EC2 instances in different regions to find the lowest latency. Most companies co-locate all APIs, but verifying doesn't hurt.
 
 ### 5.4 Expected Results
 

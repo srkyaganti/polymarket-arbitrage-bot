@@ -177,15 +177,23 @@ See [PROFILING.md](PROFILING.md) for detailed profiling guide.
 **Step 1: Test latency from multiple regions**
 
 ```bash
-# Build latency test tool
-cd tools
-go build -o latency-test latency_test.go
-
-# Run from different EC2 instances
-./latency-test -iterations 20
+# Run latency test from different EC2 instances
+bash scripts/test_latency.sh
 ```
 
 Expected best region: **us-east-2 (Ohio)** based on Polymarket infrastructure.
+
+The script measures:
+- **Gamma API latency** - Market metadata fetching (less critical)
+- **CLOB API latency** - Order placement/book data (critical for arbitrage)
+- **WebSocket latency** - Real-time market updates (critical for opportunities)
+
+**Target latencies for optimal arbitrage**:
+- CLOB API: < 100ms (primary bottleneck)
+- WebSocket: < 100ms (faster market updates = better arbitrage detection)
+- Gamma API: < 200ms (used only for periodic updates)
+
+If CLOB and WebSocket latencies are similar, they're likely in the same region. If WebSocket is significantly faster, Polymarket may have optimized their real-time infrastructure.
 
 **Step 2: Launch EC2 instance**
 
@@ -380,7 +388,7 @@ sudo journalctl -u arbitrage-bot -f
 - Adjust threshold: Lower `arbitrage.threshold` in config
 
 ### High latency
-- Check you're in optimal AWS region (run `tools/latency_test`)
+- Check you're in optimal AWS region (run `bash scripts/test_latency.sh`)
 - Verify TCP_NODELAY is enabled (check WebSocket/CLOB logs)
 - Profile with pprof to find bottlenecks
 

@@ -4,9 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"net/http"
 	"time"
 
+	"github.com/valyala/fasthttp"
 	"go.uber.org/zap"
 
 	"github.com/srkyaganti/polymarket-arbitrage-bot/internal/config"
@@ -19,7 +19,7 @@ type MarketService struct {
 	config       config.GammaConfig
 	bookManager  *orderbook.Manager
 	logger       *zap.Logger
-	httpClient   *http.Client
+	httpClient   *fasthttp.Client
 	marketTokens models.MarketTokenMap
 }
 
@@ -33,8 +33,13 @@ func NewMarketService(
 		config:      cfg,
 		bookManager: bookManager,
 		logger:      logger,
-		httpClient: &http.Client{
-			Timeout: 10 * time.Second,
+		httpClient: &fasthttp.Client{
+			MaxConnsPerHost:               10,
+			MaxIdleConnDuration:           90 * time.Second,
+			ReadTimeout:                   10 * time.Second,
+			WriteTimeout:                  5 * time.Second,
+			MaxConnWaitTimeout:            5 * time.Second,
+			DisableHeaderNamesNormalizing: true,
 		},
 		marketTokens: make(models.MarketTokenMap),
 	}
@@ -52,18 +57,30 @@ func (s *MarketService) FetchMarkets() ([]models.GammaMarket, error) {
 		zap.String("url", url),
 	)
 
-	resp, err := s.httpClient.Get(url)
+	req := fasthttp.AcquireRequest()
+	defer fasthttp.ReleaseRequest(req)
+
+	resp := fasthttp.AcquireResponse()
+	defer fasthttp.ReleaseResponse(resp)
+
+	req.SetRequestURI(url)
+	req.Header.SetMethod(fasthttp.MethodGet)
+
+	err := s.httpClient.Do(req, resp)
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch markets: %w", err)
 	}
-	defer resp.Body.Close()
 
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
+	if resp.StatusCode() != fasthttp.StatusOK {
+		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode())
 	}
 
+	// Copy body before releasing response (body pointer becomes invalid after release)
+	body := make([]byte, len(resp.Body()))
+	copy(body, resp.Body())
+
 	var markets []models.GammaMarket
-	if err := json.NewDecoder(resp.Body).Decode(&markets); err != nil {
+	if err := json.Unmarshal(body, &markets); err != nil {
 		return nil, fmt.Errorf("failed to decode markets: %w", err)
 	}
 

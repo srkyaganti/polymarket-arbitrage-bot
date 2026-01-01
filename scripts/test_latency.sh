@@ -38,7 +38,33 @@ for i in {1..10}; do
 done
 
 echo
+echo "Testing WebSocket Host Latency..."
+echo "--------------------------------"
+WS_HOST="ws-subscriptions-clob.polymarket.com"
+
+for i in {1..10}; do
+    # Measure connection time to WebSocket host (TLS + TCP)
+    # We use curl with -I flag to measure time to first response (includes TLS handshake)
+    conn_time=$(curl -w "%{time_connect}" -o /dev/null -s --max-time 5 \
+        -I "https://${WS_HOST}/" 2>/dev/null || echo "timeout")
+
+    if [ "$conn_time" != "timeout" ]; then
+        conn_ms=$(echo "$conn_time * 1000" | bc)
+        echo "Request $i: ${conn_ms}ms (connection to WS host)"
+    else
+        echo "Request $i: TIMEOUT or ERROR (may indicate network issues)"
+    fi
+    sleep 0.2
+done
+
+echo
 echo "Recommendation:"
-echo "  - If latency < 50ms: Excellent for arbitrage"
-echo "  - If latency 50-100ms: Good for arbitrage"
-echo "  - If latency > 100ms: Consider testing from us-east-2 (Ohio)"
+echo "  REST API Latency:"
+echo "    - If latency < 50ms: Excellent for arbitrage"
+echo "    - If latency 50-100ms: Good for arbitrage"
+echo "    - If latency > 100ms: Consider testing from us-east-2 (Ohio)"
+echo
+echo "  WebSocket vs REST Latency:"
+echo "    - If WS latency ≈ REST latency: Same region/CDN"
+echo "    - If WS latency >> REST latency: Potentially different infrastructure"
+echo "    - Both should be < 100ms for optimal arbitrage trading"
