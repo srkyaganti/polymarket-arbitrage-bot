@@ -28,6 +28,18 @@ scrape_configs:
     scrape_interval: 5s
     scrape_timeout: 4s
 
+  # Latency exporter (API latency metrics)
+  - job_name: 'latency-exporter'
+    static_configs:
+      - targets: ['host.docker.internal:8081']
+        labels:
+          instance: 'latency-monitor'
+          service: 'latency'
+
+    # Scrape latency metrics every 5 minutes (after test completes)
+    scrape_interval: 5m
+    scrape_timeout: 4s
+
   # Node exporter for system metrics
   - job_name: 'node-exporter'
     static_configs:
