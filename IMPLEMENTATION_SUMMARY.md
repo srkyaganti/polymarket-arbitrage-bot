@@ -292,7 +292,6 @@ clob.PlaceOrder(noOrder)   // Submit immediately
 
 - Private keys loaded from `PRIVATE_KEY` environment variable
 - Never committed to version control (.gitignore protects)
-- Runs as non-root user in Docker (UID 65532)
 - Systemd service with security hardening options
 - Config file permissions: `chmod 600 .env`
 
@@ -408,10 +407,9 @@ Status: **ALL CRITERIA MET** ✅
 - Grafana dashboards
 
 🏆 **Production-Ready**
-- Systemd service
-- Docker containers
+- Systemd bare-metal service
 - Deployment automation
-- Kernel tuning
+- Kernel tuning for low latency
 
 🏆 **Developer Experience**
 - Comprehensive documentation

@@ -16,7 +16,7 @@ High-performance arbitrage bot for Polymarket prediction markets, optimized for 
   - TCP_NODELAY for immediate packet transmission
   - Multi-RPC broadcasting for fastest transaction propagation
 - **Microsecond-level observability** with Prometheus metrics
-- **Production-ready** with systemd, Docker, and monitoring stack
+- **Production-ready** with systemd bare-metal deployment and monitoring stack
 
 ## Architecture
 
@@ -127,19 +127,6 @@ make build
 
 # Run
 ./bin/arbitrage-bot
-```
-
-### Run with Docker
-
-```bash
-# Build image
-docker build -t arbitrage-bot .
-
-# Run with host networking (recommended)
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
 ```
 
 ## Development
@@ -383,9 +370,6 @@ curl -s http://localhost:8080/metrics | grep gc_pause
 
 # Production (systemd)
 sudo journalctl -u arbitrage-bot -f
-
-# Docker
-docker-compose logs -f
 ```
 
 ## Troubleshooting

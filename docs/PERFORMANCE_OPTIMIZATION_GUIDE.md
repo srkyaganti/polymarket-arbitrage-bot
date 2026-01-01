@@ -38,7 +38,6 @@ polymarket-arbitrage-bot/
 │       └── websocket.go          # WebSocket message structures
 ├── envs/
 │   └── config.yaml               # Configuration file
-├── Dockerfile                     # Container build config
 ├── go.mod                         # Go module definition
 └── go.sum                         # Dependency checksums
 ```
@@ -1767,60 +1766,18 @@ sudo systemctl start arbitrage-bot
 journalctl -u arbitrage-bot -f
 ```
 
-### 4.6 Docker Deployment (Alternative)
+### 4.6 Why Not Docker?
 
-If you prefer containerization:
+**Docker is NOT recommended for production deployment** of the arbitrage bot due to:
 
-```dockerfile
-# Dockerfile
-FROM golang:1.22-alpine AS builder
+- Container runtime overhead (containerd/runc adds 10-50μs latency minimum)
+- Extra process management and scheduling layers
+- Filesystem virtualization overhead
+- Potential CPU scheduling interference
 
-WORKDIR /app
-COPY go.mod go.sum ./
-RUN go mod download
+Even with `network_mode: "host"`, you lose microseconds that matter in arbitrage trading.
 
-COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build \
-    -ldflags="-s -w" \
-    -o /arbitrage-bot \
-    ./cmd/main.go
-
-FROM alpine:latest
-
-# Install CA certificates for HTTPS
-RUN apk --no-cache add ca-certificates
-
-WORKDIR /app
-COPY --from=builder /arbitrage-bot .
-COPY envs/config.yaml ./config.yaml
-
-ENV CONFIG_PATH=/app/config.yaml
-
-# Run as non-root
-RUN adduser -D -u 1000 appuser
-USER appuser
-
-ENTRYPOINT ["./arbitrage-bot"]
-```
-
-```yaml
-# docker-compose.yml
-version: '3.8'
-
-services:
-  arbitrage-bot:
-    build: .
-    # CRITICAL: Use host networking to eliminate container network overhead
-    network_mode: "host"
-    environment:
-      - CONFIG_PATH=/app/config.yaml
-    volumes:
-      - ./envs/config.yaml:/app/config.yaml:ro
-    restart: unless-stopped
-    # Run with elevated priority
-    cap_add:
-      - SYS_NICE
-```
+**Use bare-metal systemd deployment** as shown in section 4.5 for maximum performance.
 
 ---
 
